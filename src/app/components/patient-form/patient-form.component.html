@@ -1,0 +1,71 @@
+<div class="page-bg">
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Registro de pacientes</h1>
+    </div>
+
+    <div class="container">
+      <form [formGroup]="patienteForm" (ngSubmit)="saveForm()">
+
+        <div class="form-group">
+          <label for="names">Nombres:</label>
+          <input id="names" type="text" formControlName="names" placeholder="Ingrese sus nombres">
+          <small class="error" *ngIf="errorInfo('names')">Los nombres son obligatorios</small>
+        </div>
+
+        <div class="form-group">
+          <label for="surnames">Apellidos:</label>
+          <input id="surnames" type="text" formControlName="surnames" placeholder="Ingrese sus apellidos">
+          <small class="error" *ngIf="errorInfo('surnames')">Los Apellidos son obligatorios</small>
+        </div>
+
+        <div class="form-group">
+          <label for="typeDocument">Tipo de Documento:</label>
+          <select id="typeDocument" formControlName="typeDocument">
+            <option value="">Seleccione</option>
+            <option *ngFor="let tipo of TypeDocument" [value]="tipo">{{ tipo }}</option>
+          </select>
+          <small class="error" *ngIf="errorInfo('typeDocument')">Seleccione un tipo de documento</small>
+        </div>
+
+        <div class="form-group">
+          <label for="document">Número Documento:</label>
+          <input id="document" type="text" formControlName="document" placeholder="Ingrese número de Documento">
+          <small class="error" *ngIf="errorInfo('document')">El número de Documento es obligatorio</small>
+        </div>
+
+        <div class="form-group">
+          <label for="birthDate">Fecha de Nacimiento:</label>
+          <input id="birthDate" type="date" formControlName="birthDate">
+          <small class="error" *ngIf="errorInfo('birthDate')">La fecha es obligatoria</small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo Electrónico (Opcional):</label>
+          <input id="email" type="email" formControlName="email" placeholder="Ingrese su correo electrónico">
+          <small class="error" *ngIf="errorInfo('email') && patienteForm.get('email')?.errors?.required">El correo es obligatorio</small>
+          <small class="error" *ngIf="errorInfo('email') && patienteForm.get('email')?.errors?.email">Formato de correo inválido</small>
+        </div>
+
+        <button type="submit" class="primary">Registrar Paciente</button>
+      </form>
+    </div>
+
+    <div *ngIf="patientCreated" class="resumen">
+      <h3>Paciente Registrado:</h3>
+      <p><strong>{{ patientCreated.names }} {{ patientCreated.surnames }}</strong></p>
+      <p>{{ patientCreated.typeDocument }} - {{ patientCreated.document }}</p>
+      <p>Fecha de nacimiento: {{ patientCreated.birthDate }}</p>
+      <p *ngIf="patientCreated.email">Correo: {{ patientCreated.email }}</p>
+    </div>
+
+    <div *ngIf="pacientes.length > 0" class="lista">
+      <h3>Todos los Pacientes:</h3>
+      <ul>
+        <li *ngFor="let p of pacientes">
+          {{ p.names }} {{ p.surnames }} - {{ p.typeDocument }} {{ p.document }} -{{ p.email }} 
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
